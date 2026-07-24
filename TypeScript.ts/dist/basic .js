@@ -1,0 +1,31 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const playwright_1 = require("playwright");
+async function lead() {
+    let browser = await playwright_1.chromium.launch({ headless: false });
+    let context = await browser.newContext();
+    let page = await context.newPage();
+    await page.goto("http://localhost:8888/");
+    let username = await page.locator("//input[@name='user_name']");
+    await username.clear();
+    await username.fill("admin");
+    let password = await page.locator("//input[@name='user_password']");
+    await password.fill("Abcd@123");
+    let clickButton = await page.locator("//input[@id='submitButton']");
+    await clickButton.click();
+    let hover = await page.locator("//img[@src='themes/softed/images/info.PNG']");
+    await hover.hover();
+    let help = await page.locator("//a[text()='Help']");
+    await help.click();
+    await page.waitForTimeout(20000);
+    let feed = await page.locator("//img[@src='themes/softed/images/info.PNG']");
+    await feed.hover();
+    let feedback = await page.locator("//a[text()='Feedback']");
+    await feedback.click();
+    await page.waitForTimeout(10000);
+    let pageObject = await context.pages();
+    let helpPage = pageObject[1];
+    let time = await helpPage.locator("//span[@class='inline-block']").innerText();
+    console.log(time);
+}
+lead();
